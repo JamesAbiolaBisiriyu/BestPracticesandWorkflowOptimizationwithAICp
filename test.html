@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing Card Component Demo</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <h1>Pricing Card Component Demo</h1>
+
+  <div id="pricing-container" style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+    <!-- Cards will be inserted here by JavaScript -->
+  </div>
+
+  <div style="margin-top: 40px; text-align: center;">
+    <button id="update-btn" style="padding: 10px 20px; margin: 10px;">Update First Card</button>
+    <button id="add-card-btn" style="padding: 10px 20px; margin: 10px;">Add New Card</button>
+  </div>
+
+  <script src="assets/js/pricingCard.js"></script>
+  <script>
+    // Demo usage of the PricingCard component
+    document.addEventListener('DOMContentLoaded', function() {
+      const container = document.getElementById('pricing-container');
+      const cards = [];
+
+      // Create initial cards
+      const basicCard = new PricingCard({
+        title: 'Basic Plan',
+        price: '$9.99 /month',
+        features: ['1 GB Storage', 'Basic Support', 'All Core Features'],
+        buttonText: 'Start Trial',
+        onButtonClick: () => alert('Basic Plan selected!')
+      });
+
+      const proCard = new PricingCard({
+        title: 'Pro Plan',
+        price: '$19.99 /month',
+        features: ['10 GB Storage', 'Priority Support', 'Advanced Features', 'API Access'],
+        buttonText: 'Go Pro',
+        onButtonClick: () => alert('Pro Plan selected!')
+      });
+
+      const enterpriseCard = new PricingCard({
+        title: 'Enterprise',
+        price: '$49.99 /month',
+        features: ['Unlimited Storage', '24/7 Support', 'Custom Features', 'Dedicated Account Manager'],
+        buttonText: 'Contact Sales',
+        onButtonClick: () => alert('Enterprise Plan - Contacting sales...')
+      });
+
+      // Render cards
+      basicCard.render(container);
+      proCard.render(container);
+      enterpriseCard.render(container);
+
+      cards.push(basicCard, proCard, enterpriseCard);
+
+      // Update button functionality
+      document.getElementById('update-btn').addEventListener('click', function() {
+        if (cards[0]) {
+          cards[0].update({
+            title: 'Basic Plan (Updated)',
+            price: '$12.99 /month',
+            features: ['2 GB Storage', 'Basic Support', 'All Core Features', 'Bonus Feature!']
+          });
+        }
+      });
+
+      // Add new card functionality
+      document.getElementById('add-card-btn').addEventListener('click', function() {
+        const newCard = new PricingCard({
+          title: 'Custom Plan',
+          price: '$29.99 /month',
+          features: ['5 GB Storage', 'Premium Support', 'Custom Branding'],
+          buttonText: 'Get Started',
+          onButtonClick: () => alert('Custom Plan selected!')
+        });
+        newCard.render(container);
+        cards.push(newCard);
+      });
+    });
+  </script>
+</body>
+</html>
