@@ -132,9 +132,24 @@ The component uses CSS custom properties for easy theming:
 - Safari 12+
 - Edge 79+
 
+## Demo Structure
+
+The demo is organized into modular components for maintainability:
+
+- **`demo-config.js`**: Contains pricing plan configurations and demo settings
+- **`demo.js`**: Handles demo initialization, event binding, and interactive features
+- **`test.html`**: Clean HTML structure that loads the modular scripts
+
+This separation allows for easy customization and extension of the demo without modifying the core component.
+
 ## Testing
 
 Run the test suite by opening `test.html` in your browser. The tests will automatically execute and display results in the console.
+
+You can also interact with the demo:
+- Click "Update First Card" to modify the Basic Plan
+- Click "Add New Card" to add a Custom Plan
+- All cards are fully interactive with click handlers
 
 ## File Structure
 
@@ -145,10 +160,13 @@ project/
 │   │   └── styles.css          # Component styles
 │   └── js/
 │       ├── pricingCard.js      # Main component
+│       ├── demo-config.js      # Demo configuration
+│       ├── demo.js             # Demo logic and interactions
 │       └── test.js             # Unit tests
-├── test.html                   # Demo and test page
-├── index.html                  # Main page
-└── README.md                   # This file
+├── test.html                   # Modular demo and test page
+├── index.html                  # Main integration page
+├── README.md                   # This file
+└── SUBMISSION.md               # Project submission documentation
 ```
 
 ## Migration from Original Code

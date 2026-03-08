@@ -94,10 +94,13 @@ project/
 │   │   └── styles.css          # Component styles
 │   └── js/
 │       ├── pricingCard.js      # Main component (reusable class)
+│       ├── demo-config.js      # Demo configuration
+│       ├── demo.js             # Demo logic and interactions
 │       └── test.js             # Unit tests
-├── test.html                   # Demo and test page
+├── test.html                   # Modular demo and test page
 ├── index.html                  # Main integration page
-└── README.md                   # Documentation
+├── README.md                   # Documentation
+└── SUBMISSION.md               # Project submission documentation
 ```
 
 ### 1. Component Class (assets/js/pricingCard.js)
@@ -360,73 +363,14 @@ class PricingCard {
     <button id="add-card-btn" style="padding: 10px 20px; margin: 10px;">Add New Card</button>
   </div>
 
+  <!-- Load component and demo scripts -->
   <script src="assets/js/pricingCard.js"></script>
-  <script>
-    // Demo usage of the PricingCard component
-    document.addEventListener('DOMContentLoaded', function() {
-      const container = document.getElementById('pricing-container');
-      const cards = [];
-
-      // Create initial cards
-      const basicCard = new PricingCard({
-        title: 'Basic Plan',
-        price: '$9.99 /month',
-        features: ['1 GB Storage', 'Basic Support', 'All Core Features'],
-        buttonText: 'Start Trial',
-        onButtonClick: () => alert('Basic Plan selected!')
-      });
-
-      const proCard = new PricingCard({
-        title: 'Pro Plan',
-        price: '$19.99 /month',
-        features: ['10 GB Storage', 'Priority Support', 'Advanced Features', 'API Access'],
-        buttonText: 'Go Pro',
-        onButtonClick: () => alert('Pro Plan selected!')
-      });
-
-      const enterpriseCard = new PricingCard({
-        title: 'Enterprise',
-        price: '$49.99 /month',
-        features: ['Unlimited Storage', '24/7 Support', 'Custom Features', 'Dedicated Account Manager'],
-        buttonText: 'Contact Sales',
-        onButtonClick: () => alert('Enterprise Plan - Contacting sales...')
-      });
-
-      // Render cards
-      basicCard.render(container);
-      proCard.render(container);
-      enterpriseCard.render(container);
-
-      cards.push(basicCard, proCard, enterpriseCard);
-
-      // Update button functionality
-      document.getElementById('update-btn').addEventListener('click', function() {
-        if (cards[0]) {
-          cards[0].update({
-            title: 'Basic Plan (Updated)',
-            price: '$12.99 /month',
-            features: ['2 GB Storage', 'Basic Support', 'All Core Features', 'Bonus Feature!']
-          });
-        }
-      });
-
-      // Add new card functionality
-      document.getElementById('add-card-btn').addEventListener('click', function() {
-        const newCard = new PricingCard({
-          title: 'Custom Plan',
-          price: '$29.99 /month',
-          features: ['5 GB Storage', 'Premium Support', 'Custom Branding'],
-          buttonText: 'Get Started',
-          onButtonClick: () => alert('Custom Plan selected!')
-        });
-        newCard.render(container);
-        cards.push(newCard);
-      });
-    });
-  </script>
+  <script src="assets/js/demo-config.js"></script>
+  <script src="assets/js/demo.js"></script>
 </body>
 </html>
-```
+
+*Note: The demo has been modularized for better maintainability. Configuration data is in `demo-config.js`, interactive logic is in `demo.js`, and the HTML remains clean and focused on structure.*
 
 ---
 
@@ -476,6 +420,7 @@ Create a plan to fix all issues and make it production-ready.
 ✅ **Interactive** - Smooth animations and button callbacks  
 ✅ **Dynamic Updates** - Change content without recreating elements  
 ✅ **Clean API** - Simple, intuitive interface  
+✅ **Modular Demo** - Separated configuration, logic, and presentation  
 ✅ **Test Coverage** - Comprehensive unit tests  
 ✅ **Production Ready** - Properly documented and structured  
 
@@ -509,10 +454,13 @@ card.destroy();
 
 - ✅ `assets/css/styles.css` - Enhanced component styles
 - ✅ `assets/js/pricingCard.js` - Reusable component class
+- ✅ `assets/js/demo-config.js` - Demo configuration data
+- ✅ `assets/js/demo.js` - Demo logic and interactive features
 - ✅ `assets/js/test.js` - Unit test suite
-- ✅ `test.html` - Demo page with interactive examples
+- ✅ `test.html` - Modular demo page with interactive examples
 - ✅ `index.html` - Main integration page
 - ✅ `README.md` - Complete documentation
+- ✅ `SUBMISSION.md` - Project submission documentation
 - ✅ `originalBroken.txt` - Original broken code (before)
 
 ---
